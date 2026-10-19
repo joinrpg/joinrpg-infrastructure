@@ -109,7 +109,8 @@ locals {
     }
     "coroot.joinrpg.ru./A" = {
       ttl     = 3600
-      records = ["51.250.99.233"]
+      comment = "UI мониторинга Coroot через traefik, открыт всем, защита — пароль"
+      records = ["176.53.231.74"]
     }
     "dev-components.joinrpg.ru./A" = {
       ttl     = 3600
