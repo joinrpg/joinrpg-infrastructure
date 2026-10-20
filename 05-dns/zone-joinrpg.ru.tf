@@ -5,10 +5,6 @@ locals {
       ttl     = 3600
       records = ["176.53.231.74"]
     }
-    "joinrpg.ru./DNAME" = {
-      ttl     = 3600
-      records = ["joinrpg.ru.website.yandexcloud.net."]
-    }
     "joinrpg.ru./MX" = {
       ttl     = 3600
       records = ["10 mx.yandex.net."]
@@ -82,12 +78,12 @@ locals {
       records = ["51.250.99.233"]
     }
     "avatars.dev.joinrpg.ru./A" = {
-      ttl     = 3600
+      ttl     = 600
       comment = "бакет joinrpg-dev-avatars"
       records = ["176.53.231.74"]
     }
     "avatars.joinrpg.ru./A" = {
-      ttl     = 3600
+      ttl     = 600
       comment = "бакет joinrpg-prod-avatars"
       records = ["176.53.231.74"]
     }
@@ -135,13 +131,13 @@ locals {
       ttl     = 3600
       records = ["176.53.231.74"]
     }
-    "docs.dev.joinrpg.ru./CNAME" = {
+    "docs.dev.joinrpg.ru./A" = {
       ttl     = 3600
-      records = ["4b5fc09b-6e5a-4c57-87a8-2c1e5c12f496.selstorage.ru."]
+      records = ["176.53.231.74"]
     }
-    "docs.joinrpg.ru./CNAME" = {
+    "docs.joinrpg.ru./A" = {
       ttl     = 3600
-      records = ["docs.joinrpg.ru.website.yandexcloud.net."]
+      records = ["176.53.231.74"]
     }
     "id.joinrpg.ru./A" = {
       ttl     = 3600
@@ -175,6 +171,10 @@ locals {
     "smtp._domainkey.dev.joinrpg.ru./TXT" = {
       ttl     = 3600
       records = ["\"k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDIf2JaNBM1atJuPcZTtzy48z9fz1l+mP+ibsPEn9536JcLm+Ron7DbiPuK6u6cy6GprKDVeBfcYdTRL+RrY0s6tX4ZRxpW7aefYoAvl5muzrD5N3Ls7JPqpZzwIyzpEcyQLHadIJMo6AuMcbyfxBEm8Z7Q0OcnBju8aegErUXjywIDAQAB\""]
+    }
+    "www.joinrpg.ru./A" = {
+      ttl     = 3600
+      records = ["176.53.231.74"]
     }
   }
 }
