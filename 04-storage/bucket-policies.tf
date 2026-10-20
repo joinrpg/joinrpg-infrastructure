@@ -53,3 +53,51 @@ resource "aws_s3_bucket_policy" "avatars" {
     ]
   })
 }
+
+# Политики бакетов документации. До 20.10.2026 задавались в панели (одно правило github-deploy,
+# в котором был и пользователь Terraform); права деплоя перенесены без изменений.
+resource "aws_s3_bucket_policy" "docs" {
+  for_each = local.docs_buckets
+
+  bucket = aws_s3_bucket.buckets[each.key].id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "Terraform"
+        Effect    = "Allow"
+        Principal = { AWS = [local.terraform_user_id] }
+        Action    = ["*"]
+        Resource  = ["arn:aws:s3:::${each.key}", "arn:aws:s3:::${each.key}/*"]
+      },
+      {
+        # Деплой из GitHub: загрузка и удаление файлов сайта
+        Sid       = "GitHubDeploy"
+        Effect    = "Allow"
+        Principal = { AWS = local.docs_deployers }
+        Action = [
+          "s3:AbortMultipartUpload",
+          "s3:DeleteBucket",
+          "s3:DeleteObject",
+          "s3:DeleteObjectVersion",
+          "s3:GetBucketCORS",
+          "s3:GetBucketLocation",
+          "s3:GetBucketPolicy",
+          "s3:GetBucketVersioning",
+          "s3:GetObject",
+          "s3:GetObjectVersion",
+          "s3:ListBucket",
+          "s3:ListBucketMultipartUploads",
+          "s3:ListBucketVersions",
+          "s3:ListMultipartUploadParts",
+          "s3:PutBucketObjectLockConfiguration",
+          "s3:PutObject",
+          "s3:PutObjectLegalHold",
+          "s3:PutObjectRetention",
+        ]
+        Resource = ["arn:aws:s3:::${each.key}", "arn:aws:s3:::${each.key}/*"]
+      },
+    ]
+  })
+}
