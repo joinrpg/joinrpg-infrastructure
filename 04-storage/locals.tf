@@ -17,6 +17,9 @@ locals {
   # Бакеты документации: публикует их деплой из GitHub.
   docs_buckets = toset(["docs.joinrpg.ru", "docs.dev.joinrpg.ru"])
 
+  # Бакеты статики с существующими политиками s3-admin из панели.
+  static_policy_buckets = toset(["ab.bastilia.ru", "alisa.bastilia.ru", "alpha.bastilia.ru"])
+
   # Кому разрешена публикация документации
   docs_deployers = [
     local.s3_service_users["docs-joinrpg-deployer"],
