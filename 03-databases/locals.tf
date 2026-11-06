@@ -44,6 +44,17 @@ locals {
 
   # Входящие правила группы безопасности ВМ MSSQL
   mssql_ingress_rules = {
+    # null сохраняет существующее разрешение всех TCP-портов с этого адреса.
+    "tcp-5-8-59-2" = {
+      port        = null
+      cidr        = "5.8.59.2/32"
+      description = ""
+    }
+    "mssql-vpn" = {
+      port        = 1433
+      cidr        = "89.110.69.70/32"
+      description = "Выходный сервер VPN Лео vdsina.com"
+    }
     "ssh-admin" = {
       port        = 22
       cidr        = "195.138.235.189/32"
