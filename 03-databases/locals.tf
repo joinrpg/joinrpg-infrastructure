@@ -8,6 +8,38 @@ locals {
   network_name = "joinrpg-network"
   subnet_cidr  = "192.168.0.0/24"
 
+  # Ручные слушатели доступа к БД на балансировщике Kubernetes. Список перенесён из API.
+  joindb_allowed_cidrs = [
+    "193.218.140.214/32",
+    "195.138.235.189/32",
+    "5.8.59.2/32",
+    "89.110.69.70/32",
+    "93.100.230.103/32",
+  ]
+
+  joindb_services = {
+    "mssql" = {
+      listener_port   = 1433
+      backend_address = "192.168.0.2"
+      backend_port    = 1433
+      member_name     = "mssql-prod"
+    }
+    "psql" = {
+      listener_port = 5433
+      # IP текущего мастера. После переключения сверить с
+      # master.4b8029b8-1433-4452-b2e3-e171e7212ec6.c.dbaas.selcloud.ru и обновить здесь.
+      backend_address = "192.168.0.195"
+      backend_port    = 5433
+      member_name     = "psql-master"
+    }
+    "ssh" = {
+      listener_port   = 2222
+      backend_address = "192.168.0.2"
+      backend_port    = 22
+      member_name     = "mssql-prod-ssh"
+    }
+  }
+
   # Пользователи управляемого PostgreSQL: имя => ID. Создаются и меняются в панели,
   # Terraform ими не управляет. ID — в панели на вкладке «Пользователи» кластера, под именем
   postgresql_users = {
