@@ -53,7 +53,7 @@ resource "openstack_blockstorage_volume_v3" "mssql_boot" {
 
 resource "openstack_compute_instance_v2" "mssql" {
   name              = "mssql-prod"
-  flavor_name       = "SL2.2-4096-AMD"
+  flavor_name       = "1793953003146-0132549447-2-5120" # 2 vCPU / 5120 МБ, конфигурация из панели
   key_pair          = "avs"
   availability_zone = "${local.region}a"
 

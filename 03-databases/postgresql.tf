@@ -17,7 +17,7 @@ resource "selectel_dbaas_postgresql_datastore_v1" "postgresql" {
   # Пулер соединений слушает порт 5433, прямое подключение — 5432
   pooler {
     mode = "transaction"
-    size = 30
+    size = 50
   }
 
   # Публичный адрес на мастере
