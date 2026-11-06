@@ -81,8 +81,8 @@ locals {
       ttl     = 600
       records = ["bastilia.ru."]
     }
-    "kievrus.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "kievrus.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["kievrus.bastilia.ru.website.yandexcloud.net."]
     }
     "krynn.bastilia.ru./DNAME" = {
@@ -115,7 +115,7 @@ locals {
     }
     "rating.bastilia.ru./A" = {
       ttl     = 3600
-      records = ["51.250.99.233"]
+      records = ["176.53.231.74"]
     }
     "sites.bastilia.ru./DNAME" = {
       ttl     = 600

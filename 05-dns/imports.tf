@@ -1,4 +1,4 @@
-# Записи созданы в панели 15–19.10.2026, до появления в коде. Блоки import забирают их в состояние
+# Записи созданы в панели до появления в коде. Блоки import забирают их в состояние
 # при первом apply; после него файл можно удалить.
 # Для импорта провайдеру selectel нужны переменные окружения OS_DOMAIN_NAME, INFRA_PROJECT_ID
 # и INFRA_REGION=ru-1.
@@ -30,4 +30,11 @@ import {
 import {
   to = selectel_domains_rrset_v2.records["external-images.larp-handbook.ru./CNAME"]
   id = "larp-handbook.ru./external-images.larp-handbook.ru./CNAME"
+}
+
+# Существующая CNAME заменяет DNAME, удалённую в панели. Перед планом нужно убрать
+# из состояния только старый адрес records["kievrus.bastilia.ru./DNAME"].
+import {
+  to = selectel_domains_rrset_v2.records["kievrus.bastilia.ru./CNAME"]
+  id = "bastilia.ru./kievrus.bastilia.ru./CNAME"
 }
