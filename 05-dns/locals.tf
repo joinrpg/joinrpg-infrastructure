@@ -14,6 +14,7 @@ locals {
     "kogda-igra.ru."    = local.kogda_igra_ru
     "larp-handbook.ru." = local.larp_handbook_ru
     "leotsarev.ru."     = local.leotsarev_ru
+    "rpg.ru."           = local.rpg_ru
     "tsarevs.ru."       = local.tsarevs_ru
   }
 
