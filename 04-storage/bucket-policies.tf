@@ -55,7 +55,8 @@ resource "aws_s3_bucket_policy" "avatars" {
 }
 
 # Политики бакетов документации. До 20.10.2026 задавались в панели (одно правило github-deploy,
-# в котором был и пользователь Terraform); права деплоя перенесены без изменений.
+# в котором был и пользователь Terraform). При переносе у деплоя убрано s3:DeleteBucket и ID
+# пользователя, которого нет в проекте.
 resource "aws_s3_bucket_policy" "docs" {
   for_each = local.docs_buckets
 
@@ -72,13 +73,12 @@ resource "aws_s3_bucket_policy" "docs" {
         Resource  = ["arn:aws:s3:::${each.key}", "arn:aws:s3:::${each.key}/*"]
       },
       {
-        # Деплой из GitHub: загрузка и удаление файлов сайта
+        # Деплой из GitHub: загрузка и удаление файлов сайта (не самого бакета)
         Sid       = "GitHubDeploy"
         Effect    = "Allow"
         Principal = { AWS = local.docs_deployers }
         Action = [
           "s3:AbortMultipartUpload",
-          "s3:DeleteBucket",
           "s3:DeleteObject",
           "s3:DeleteObjectVersion",
           "s3:GetBucketCORS",
