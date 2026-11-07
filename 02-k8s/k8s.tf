@@ -23,7 +23,7 @@ resource "selectel_mks_nodegroup_v1" "zone-a" {
   project_id        = selectel_mks_cluster_v1.k8s.project_id
   region            = selectel_mks_cluster_v1.k8s.region
   availability_zone = "${local.region}a"
-  nodes_count       = 2
+  nodes_count       = 3
 
   cpus        = local.node_cpus
   ram_mb      = local.node_ram_mb
