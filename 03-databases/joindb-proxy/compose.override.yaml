@@ -1,0 +1,16 @@
+name: mssql-infra
+
+services:
+  haproxy:
+    image: haproxy:3.2.27-alpine
+    # Сохраняем IP Octavia для ACL и слушаем loopback для проверки через SSH.
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./joindb-proxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+      - ./joindb-proxy/octavia.lst:/etc/haproxy/joindb-octavia.lst:ro

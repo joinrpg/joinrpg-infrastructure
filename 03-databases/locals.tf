@@ -12,9 +12,9 @@ locals {
   joindb_allowed_cidrs = [
     "193.218.140.214/32", # Дом #Лео
     "195.138.235.189/32", # Дом #Боромир
-    "5.8.59.2/32",       # Дача #Лео
-    "89.110.69.70/32",   # Выходный сервер VPN #Лео vdsina.com
-    "93.100.230.103/32", # Дом #Тельнор
+    "5.8.59.2/32",        # Дача #Лео
+    "89.110.69.70/32",    # Выходный сервер VPN #Лео vdsina.com
+    "93.100.230.103/32",  # Дом #Тельнор
   ]
 
   joindb_services = {
@@ -26,11 +26,10 @@ locals {
     }
     "psql" = {
       listener_port = 5433
-      # IP текущего мастера. После переключения сверить с
-      # master.4b8029b8-1433-4452-b2e3-e171e7212ec6.c.dbaas.selcloud.ru и обновить здесь.
-      backend_address = "192.168.0.195"
+      # HAProxy на mssql-prod разрешает DNS мастера во время работы.
+      backend_address = "192.168.0.2"
       backend_port    = 5433
-      member_name     = "psql-master"
+      member_name     = "psql-proxy"
     }
     "ssh" = {
       listener_port   = 2222
@@ -101,6 +100,16 @@ locals {
       port        = 1433
       cidr        = "192.168.0.0/24"
       description = ""
+    }
+    "psql-proxy-octavia-a" = {
+      port        = 5433
+      cidr        = "192.168.0.83/32"
+      description = "PostgreSQL через Octavia ru-6a"
+    }
+    "psql-proxy-octavia-b" = {
+      port        = 5433
+      cidr        = "192.168.0.142/32"
+      description = "PostgreSQL через Octavia ru-6b"
     }
     # SSH через слушатель joindb-ssh (порт 2222) балансировщика кластера: трафик приходит из подсети
     "ssh-subnet" = {

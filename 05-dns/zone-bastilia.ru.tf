@@ -45,88 +45,88 @@ locals {
       ttl     = 600
       records = ["bastilia.ru."]
     }
-    "badgame.bastilia.ru./DNAME" = {
+    "badgame.bastilia.ru./CNAME" = {
       ttl     = 3600
       records = ["bastilia.ru."]
     }
-    "blackcity.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "blackcity.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
-    "bsg.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "bsg.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
-    "coldwar.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "coldwar.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
-    "dostoevsky.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "dostoevsky.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
-    "ftp.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "ftp.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
     "google._domainkey.bastilia.ru./TXT" = {
       ttl     = 3600
       records = ["\"v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCuhBEpzsPIeNWOlJEDW3gWcL8+bgNxou7HGG/2T4FIeBZfj0yWH797jy4n+G/l/+4rpmIBmCAkyFuA7c9wrLgnT5quchVSFAlgHtmkQ/nKhtRoE1ignwm+uBSt7auygfAY5A9IFSEn2gL1hj5sH9VSruc5y00cNl3pdluo3JcA3QIDAQAB\""]
     }
-    "honor.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "honor.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
-    "ice.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "ice.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
     "kievrus.bastilia.ru./CNAME" = {
       ttl     = 3600
       records = ["kievrus.bastilia.ru.website.yandexcloud.net."]
     }
-    "krynn.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "krynn.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
-    "led.bastilia.ru./DNAME" = {
-      ttl     = 600
-      records = ["bastilia.ru."]
+    "led.bastilia.ru./CNAME" = {
+      ttl     = 3600
+      records = ["ice.bastilia.ru."]
     }
-    "leo.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "leo.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["ghs.googlehosted.com."]
     }
-    "lost.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "lost.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
-    "mail.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "mail.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["ghs.google.com."]
     }
-    "old.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "old.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
-    "poselok.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "poselok.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["bastilia.ru."]
     }
     "rating.bastilia.ru./A" = {
       ttl     = 3600
       records = ["176.53.231.74"]
     }
-    "sites.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "sites.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["ghs.google.com."]
     }
-    "static.rating.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "static.rating.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["static.rating.bastilia.ru.website.yandexcloud.net."]
     }
-    "wheel.bastilia.ru./DNAME" = {
-      ttl     = 600
+    "wheel.bastilia.ru./CNAME" = {
+      ttl     = 3600
       records = ["wheel.bastilia.ru.website.yandexcloud.net."]
     }
     "www.bastilia.ru./CNAME" = {
