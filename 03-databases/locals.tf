@@ -84,7 +84,7 @@ locals {
     "mssql-vpn" = {
       port        = 1433
       cidr        = "89.110.69.70/32"
-      description = "Выходный сервер VPN #Лео vdsina.com"
+      description = "Выходный сервер VPN Лео vdsina.com"
     }
     "ssh-admin" = {
       port        = 22

@@ -45,7 +45,6 @@ locals {
     "joinrpg-local-dev-avatars",
     "joinrpg-backups",
     "joinrpg-dev-backups",
-    "joinrpg-mssql-backups",
     "joinrpg-webstub",
     "joinrpg.ru",
     "docs.joinrpg.ru",
