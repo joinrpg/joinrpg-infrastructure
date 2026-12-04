@@ -15,10 +15,8 @@ locals {
         "\"google-site-verification=CiWwdhpkYAJn6Ojszw0dnBDyc5cf42Sxt7NoAlRz42I\"",
         "\"mailru-verification: 0e6dbab10c3de090\"",
         "\"mailru-verification: a2a8c50db5797e9e\"",
-        "\"v=spf1 include:_spf.yandexcloud.net ~all\"",
-        "\"v=spf1 redirect=_spf.yandex.net\"",
+        "\"v=spf1 include:_spf.yandexcloud.net include:_spf.yandex.net ~all\"",
         "\"yandex-verification: 3a9531db90083dfb\"",
-        "\"yandex-verification: 3a9531db90083dfbyandex-verification: 3a9531db90083dfb\"",
       ]
     }
     "*.k8s.joinrpg.ru./A" = {
